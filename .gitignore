@@ -1,0 +1,53 @@
+# Dependencies and generated game
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+/dist/
+/玩家手册.html
+/测试图表.html
+.vite/
+*.tsbuildinfo
+# Test artefacts, local profiles, player exports and packaging
+/work/
+/reports/
+/coverage/
+/playwright-report/
+/test-results/
+/artifacts/
+/release/
+/backups/
+/saves/
+/profiles/
+*.sqlite
+*.sqlite3
+*.db
+*.dmp
+*.log
+*.tmp
+*.bak
+*.zip
+*.7z
+*.webm
+*.mp4
+!/docs/media/*.mp4
+/*存档*.json
+荒野余生_*.json
+荒野余生_*.png
+/WildRemains*.json
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
