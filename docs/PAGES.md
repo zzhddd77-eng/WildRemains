@@ -1,5 +1,7 @@
 # 在 GitHub Pages 上运行
 
+[试玩游戏](https://zzhddd77-eng.github.io/WildRemains/)　·　[实机演示](https://zzhddd77-eng.github.io/WildRemains/demo/)　·　[首次部署验证](https://github.com/zzhddd77-eng/WildRemains/actions/runs/51543053392)
+
 主站使用单个 `dist/index.html`，游戏代码、样式、图标与必要声明都在文件内。它不需要后端、账号或服务器端存档。根目录的 `index.html` 是从本地进入 `dist/` 的快捷入口，不能单独作为站点上传。
 
 [站点打包脚本](../scripts/pages.mjs)只复制六个文件到 `artifacts/pages/`。首页与离线游戏逐字节相同。独立的 `demo/` 目录只放播放页、封面、MP4 和两份 WebVTT 字幕。游戏不会请求这些视频文件。工作流不上传源码、个人存档或测试报告。
@@ -27,11 +29,11 @@ pnpm run test:film
 
 ### 验证已部署的构建
 
-两个测试都需要显式传入 `--live` 和末尾带斜杠的 GitHub Pages 项目网址才会访问线上地址。先在同一提交上执行 `pnpm run verify`。把下方的两个占位符替换为实际账号和项目名。
+两个测试都需要显式传入 `--live` 和末尾带斜杠的 GitHub Pages 项目网址才会访问线上地址。先在同一提交上执行 `pnpm run verify`。以下命令针对本项目，复刻仓库请替换账号和项目名。
 
 ```sh
-pnpm run test:pages --live https://OWNER.github.io/REPOSITORY/
-pnpm run test:film --live https://OWNER.github.io/REPOSITORY/
+pnpm run test:pages --live https://zzhddd77-eng.github.io/WildRemains/
+pnpm run test:film --live https://zzhddd77-eng.github.io/WildRemains/
 ```
 
 测试在新配置中运行，两个网页响应都必须与本地构建的 HTML 逐字节相同。测试只使用临时生成的世界，记录锁定鼠标或拖动转向的实际状态。网页结果单独存入 `pages-live.json`，回环服务器结果为 `pages.json`。

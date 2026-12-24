@@ -118,4 +118,6 @@ pnpm run test:acceptance
 
 ## 验证边界
 
-未在真实 GitHub Actions 或 Pages 环境运行，未发布线上地址。没有实测物理断电、显卡驱动崩溃、全部种子与建筑组合、其他操作系统或所有浏览器。单台笔记本的离屏采样不包含全进程内存、真实显存峰值或长时间硬件温度。[已知问题](KNOWN_ISSUES.md)列出具体处理方式。
+[GitHub Actions 构建与部署](https://github.com/zzhddd77-eng/WildRemains/actions/runs/51543053392)通过。用独立的桌面 Edge 配置实测[公开站点](https://zzhddd77-eng.github.io/WildRemains/)，首页与显式 index.html 均与本地发行 HTML 一致。鼠标锁定正常。移动、物品栏拖动、双层存储、关页重开、网页导出到离线版再导回网页均通过。另行实测[在线演示](https://zzhddd77-eng.github.io/WildRemains/demo/)的四个章节、中英字幕及视频尺寸。
+
+没有实测物理断电、显卡驱动崩溃、全部种子与建筑组合、其他操作系统或所有浏览器。单台笔记本的离屏采样不包含全进程内存、真实显存峰值或长时间硬件温度。[已知问题](KNOWN_ISSUES.md)列出具体处理方式。

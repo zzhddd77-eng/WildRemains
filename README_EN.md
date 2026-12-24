@@ -2,10 +2,12 @@
 <h1 align="center">WILD REMAINS</h1>
 <p align="center">Pick up a branch on the beach, build a fire before the storm, and follow a trail of journals to a radio high above the bay in this first-person island survival game.</p>
 
-[![A deer returns to the tree line as the campfire burns outside a coastal cabin. In-game photograph.](screenshots/44-林鹿归来.png)](docs/media/white-sail-bay.mp4)
+<p align="center"><strong><a href="https://zzhddd77-eng.github.io/WildRemains/">Play in browser</a> · <a href="https://github.com/zzhddd77-eng/WildRemains/releases/download/v0.1.0/WildRemains-v0.1.0-Windows.zip">Download for Windows</a> · <a href="https://github.com/zzhddd77-eng/WildRemains/releases/tag/v0.1.0">v0.1.0 release</a></strong></p>
+
+[![A deer returns to the tree line as the campfire burns outside a coastal cabin. In-game photograph.](screenshots/44-林鹿归来.png)](https://zzhddd77-eng.github.io/WildRemains/demo/#en)
 
 <p align="center">
-  <a href="docs/media/white-sail-bay.mp4"><b>Watch A Day at White Sail Bay</b></a> · 53.7 seconds of gameplay · Game audio · English and Chinese subtitles
+  <a href="https://zzhddd77-eng.github.io/WildRemains/demo/#en"><b>Watch A Day at White Sail Bay</b></a> · 53.7 seconds of gameplay · Game audio · English and Chinese subtitles
   <br>
   <a href="screenshots/README.md">45 screenshots</a> · <a href="examples/README.md">Three playable camps</a> · <a href="docs/releases/v0.1.0.md">v0.1.0 release notes</a> · <a href="TESTS.md">Test results</a>
 </p>
@@ -14,6 +16,7 @@
 
 Wild Remains is a single-player game with a **Simplified Chinese interface**. You need a desktop browser with WebGL 2, a keyboard and a mouse. The menu labels below match the game.
 
+- **Play online** — [Open the island](https://zzhddd77-eng.github.io/WildRemains/). Progress stays in this browser. Export your world as JSON before switching to offline play.
 - **Player ZIP** — Extract all of `WildRemains-v0.1.0-Windows.zip`. Run `启动游戏.cmd` on Windows or open `dist/index.html` in desktop Edge or Chrome. The game runs offline and needs no account, runtime installer or game engine.
 - **Source checkout** — Follow the [local build instructions](#local-build). The repository excludes generated files.
 - **Start with a home** — Choose **存档管理** (saves) → **导入存档** (import), then pick a JSON file from `examples/`. Try White Sail Bay for cooking and storage, Pinewind House for a two-storey cabin, or White Stone Farm for crops ready to harvest. Each import creates its own world.

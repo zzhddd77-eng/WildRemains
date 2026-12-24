@@ -2,10 +2,12 @@
 <h1 align="center">WILD REMAINS　荒野余生</h1>
 <p align="center">在这款第一人称海岛生存游戏里，从海滩上捡起第一根树枝，赶在暴雨前生火过夜，再向北峰的废弃电台进发。</p>
 
-[![林鹿归来。傍晚的木屋、篝火和林边的鹿，游戏内拍摄](screenshots/44-林鹿归来.png)](docs/media/white-sail-bay.mp4)
+<p align="center"><strong><a href="https://zzhddd77-eng.github.io/WildRemains/">在线试玩</a>　 · 　<a href="https://github.com/zzhddd77-eng/WildRemains/releases/download/v0.1.0/WildRemains-v0.1.0-Windows.zip">下载 Windows 离线版</a>　 · 　<a href="https://github.com/zzhddd77-eng/WildRemains/releases/tag/v0.1.0">v0.1.0 发行页</a></strong></p>
+
+[![林鹿归来。傍晚的木屋、篝火和林边的鹿，游戏内拍摄](screenshots/44-林鹿归来.png)](https://zzhddd77-eng.github.io/WildRemains/demo/)
 
 <p align="center">
-  <a href="docs/media/white-sail-bay.mp4"><b>观看《白帆湾的第一天》</b></a>　·　53.7 秒实机节选　·　游戏原声　·　中英字幕
+  <a href="https://zzhddd77-eng.github.io/WildRemains/demo/"><b>观看《白帆湾的第一天》</b></a>　·　53.7 秒实机节选　·　游戏原声　·　中英字幕
   <br>
   <a href="screenshots/README.md">45 张实机图</a>　·　<a href="examples/README.md">三个可玩营地</a>　·　<a href="docs/releases/v0.1.0.md">v0.1.0 版本说明</a>　·　<a href="TESTS.md">测试记录</a>
 </p>
@@ -14,6 +16,7 @@
 
 游戏为单人模式，界面使用简体中文。准备一台支持 **WebGL 2** 的桌面电脑、键盘和鼠标。
 
+- **在线试玩**　[直接进入海岛](https://zzhddd77-eng.github.io/WildRemains/)。浏览器会把进度保存在本机，切换到离线版前请导出 JSON。
 - **拿到玩家包**　完整解压 `WildRemains-v0.1.0-Windows.zip`，双击 **启动游戏.cmd**。也可用桌面版 Edge 或 Chrome 直接打开 `dist/index.html`。无需联网和安装游戏引擎。
 - **拿到源码**　按下方的[本地构建](#本地构建)生成游戏。源码仓库不包含 `dist/`。
 - **想直接进营地**　主菜单打开「存档管理 → 导入存档」，从 `examples/` 选一个 JSON。白帆湾可以做饭和储物，松风小楼有外楼梯和卧室，白石溪农庄有成熟的麦田和胡萝卜。导入会创建独立副本。
