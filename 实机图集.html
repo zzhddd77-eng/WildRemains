@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>实机图集 · 荒野余生</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --gold: #efcf92;
+        --light: #faf6e9;
+        --ink: #102b24;
+        --soft: #aec2b7;
+        --rule: #a2b69f40;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0a1d19;
+        color: var(--light);
+        font:
+          16px/1.8 'Microsoft YaHei UI',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        width: min(91%, 1540px);
+        margin: auto;
+      }
+      a,
+      button {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        outline-offset: 5px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+      }
+      button {
+        border: 0;
+        padding: 0;
+        background: transparent;
+      }
+      header,
+      .brand,
+      nav,
+      .controls,
+      .tools,
+      .lightbar,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        height: 78px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .brand {
+        font:
+          700 30px/1.2 'STKaiti',
+          'KaiTi',
+          serif;
+        gap: 13px;
+        letter-spacing: 0.12em;
+      }
+      .mark {
+        width: 64px;
+        stroke: var(--gold);
+        stroke-width: 2;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      nav {
+        gap: 26px;
+        color: #ceddd3;
+        font-size: 14px;
+      }
+      nav a:last-child,
+      footer a {
+        color: var(--gold);
+      }
+      a:hover,
+      button:hover {
+        color: var(--gold);
+      }
+      .viewer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(258px, 22%);
+        gap: 3.5%;
+        align-items: stretch;
+        padding: 32px 0;
+      }
+      #open {
+        position: relative;
+        cursor: zoom-in;
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #18362c;
+      }
+      #main-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: 16px 0;
+      }
+      sup {
+        font-family: Consolas, monospace;
+        letter-spacing: 0.14em;
+      }
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 0.21em;
+        color: var(--gold);
+        line-height: 1.7;
+      }
+      .kicker:before {
+        content: '';
+        display: inline-block;
+        background: currentColor;
+        width: 28px;
+        height: 1px;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font:
+          700 clamp(30px, 2.9vw, 48px) / 1.25 'STKaiti',
+          'KaiTi',
+          serif;
+        letter-spacing: 0.04em;
+        margin: 20px 0 18px;
+      }
+      .info p {
+        font-size: 15px;
+        color: #d7e5d9;
+        line-height: 1.95;
+        min-height: 6em;
+      }
+      #source {
+        margin: 16px 0 2px;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      #full-link {
+        font-size: 13px;
+        color: var(--gold);
+        align-self: flex-start;
+      }
+      .controls {
+        margin-top: clamp(18px, 3.6vw, 52px);
+        padding-top: 20px;
+        border-top: 1px solid var(--rule);
+        font:
+          16px Consolas,
+          monospace;
+        color: #dfeddb;
+      }
+      .controls button,
+      .lightbar button {
+        width: 42px;
+        height: 42px;
+        border: 1px solid #a8b69875;
+        display: grid;
+        place-items: center;
+      }
+      .controls button:hover,
+      .lightbar button:hover {
+        border-color: var(--gold);
+      }
+      #pos {
+        letter-spacing: 0.1em;
+      }
+      .controls svg,
+      .lightbar svg {
+        width: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .tools {
+        border-block: 1px solid var(--rule);
+        gap: 18px;
+        min-height: 68px;
+      }
+      #filters {
+        display: flex;
+        gap: clamp(22px, 3.2vw, 50px);
+        font-size: 15px;
+      }
+      #filters button {
+        padding: 17px 0 15px;
+        color: #aec2b7;
+        border-bottom: 2px solid transparent;
+      }
+      #filters button[aria-pressed='true'],
+      #filters button:hover {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .tools p,
+      .safety {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .safety {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      input {
+        accent-color: var(--gold);
+        width: 16px;
+        height: 16px;
+      }
+      #thumbs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 23px 17px;
+        margin: 25px 0 43px;
+      }
+      .shot {
+        text-align: left;
+        align-self: start;
+        overflow: visible;
+      }
+      .shot img {
+        width: 100%;
+        object-fit: contain;
+        aspect-ratio: 16/9;
+        display: block;
+        transition: opacity 0.18s;
+      }
+      .shot[aria-current='true'] img {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .shot[aria-current='true'] {
+        color: var(--gold);
+      }
+      .shot:hover img {
+        opacity: 0.77;
+      }
+      .shot span {
+        font-size: 14px;
+        display: block;
+        margin-top: 10px;
+      }
+      .shot b {
+        font:
+          12px Consolas,
+          monospace;
+        color: var(--gold);
+        margin-right: 10px;
+        letter-spacing: 0.1em;
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 20px 0 40px;
+        color: var(--soft);
+        font-size: 13px;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        border: none;
+        background: #071612;
+        color: inherit;
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        padding: 12px;
+        margin: 0;
+      }
+      dialog[open] {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+      }
+      dialog::backdrop {
+        background: #071612;
+      }
+      #zoomed {
+        max-height: calc(100dvh - 89px);
+        width: 100%;
+        object-fit: contain;
+        min-height: 0;
+      }
+      .lightbar {
+        width: min(790px, 97%);
+        gap: 8px;
+        padding-top: 12px;
+      }
+      .lightbar div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .lightbar p {
+        font-size: 14px;
+        text-align: center;
+      }
+      html:has(dialog[open]) {
+        overflow: hidden;
+      }
+      @media (max-width: 1120px) {
+        #thumbs {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .tools p {
+          display: none;
+        }
+        .viewer {
+          gap: 2.5%;
+        }
+        .info {
+          padding: 0;
+        }
+        .controls {
+          margin-top: 18px;
+        }
+      }
+      @media (max-width: 885px) {
+        .viewer {
+          display: block;
+          padding: 23px 0;
+        }
+        .info {
+          margin-top: 24px;
+          position: relative;
+        }
+        .info p {
+          min-height: 0;
+        }
+        h1 {
+          margin: 12px 0;
+        }
+        .controls {
+          position: absolute;
+          right: 0;
+          top: -4px;
+          gap: 10px;
+          border: 0;
+          margin: 0;
+          padding: 0;
+          font-size: 13px;
+        }
+        .controls button {
+          width: 34px;
+          height: 34px;
+        }
+        #thumbs {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .kicker {
+          font-size: 11px;
+        }
+        .info p {
+          font-size: 14px;
+        }
+        #source,
+        #full-link {
+          display: inline-block;
+        }
+        #source {
+          margin-top: 10px;
+        }
+      }
+      @media (max-width: 580px) {
+        .brand {
+          font-size: 23px;
+          gap: 8px;
+        }
+        .mark {
+          width: 42px;
+        }
+        header {
+          height: 65px;
+        }
+        nav {
+          gap: 13px;
+          font-size: 13px;
+        }
+        #filters {
+          width: 100%;
+          justify-content: space-between;
+          font-size: 14px;
+        }
+        .tools {
+          flex-direction: column;
+          align-items: start;
+          gap: 9px;
+          padding-bottom: 12px;
+        }
+        #thumbs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px 12px;
+        }
+        .shot span {
+          font-size: 13px;
+        }
+        .controls {
+          gap: 6px;
+        }
+        .kicker:before {
+          width: 15px;
+          margin-right: 6px;
+        }
+        .lightbar button {
+          height: 33px;
+          width: 33px;
+        }
+      }
+      @media (max-width: 385px) {
+        .controls #pos {
+          display: none;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        .mark {
+          width: 38px;
+        }
+        nav {
+          font-size: 12px;
+        }
+        .lightbar p {
+          font-size: 12px;
+        }
+      }
+      #compare-toggle {
+        color: var(--gold);
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        white-space: nowrap;
+      }
+      #compare-toggle svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        stroke-width: 1.4;
+        fill: none;
+      }
+      #compare-toggle:hover {
+        color: var(--light);
+      }
+      #compare[open] {
+        gap: 16px;
+      }
+      .pair-top,
+      .pair-note,
+      .pair {
+        width: min(95vw, calc((100dvh - 168px) * 16 / 9), 1680px);
+      }
+      .pair-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .pair-heading {
+        font:
+          700 26px/1.25 'KaiTi',
+          serif;
+        letter-spacing: 0.09em;
+      }
+      .pair-top label {
+        color: var(--soft);
+        font-size: 13px;
+      }
+      #close-pair {
+        color: var(--gold);
+        font-size: 14px;
+        padding: 4px 9px;
+      }
+      .picker {
+        display: flex;
+        gap: 16px;
+      }
+      .picker select {
+        margin-left: 6px;
+        background: #17352f;
+        color: var(--light);
+        padding: 8px 13px;
+        border: 1px solid var(--rule);
+        font: inherit;
+        cursor: pointer;
+      }
+      .pair {
+        position: relative;
+        aspect-ratio: 16/9;
+        --cut: 50%;
+        background: #122c27;
+        flex-shrink: 0;
+      }
+      .pair img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: contain;
+        user-select: none;
+      }
+      #pair-left {
+        clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+      }
+      #pair-slider {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0;
+        background: transparent;
+        cursor: ew-resize;
+        touch-action: pan-y;
+      }
+      #pair-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 1px;
+        height: 100%;
+        background: transparent;
+      }
+      #pair-slider::-moz-range-thumb {
+        width: 1px;
+        height: 100%;
+        background: transparent;
+        border: none;
+      }
+      .pair-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--cut);
+        width: 2px;
+        transform: translateX(-50%);
+        background: #fffce6;
+        box-shadow: 0 0 4px #14271a99;
+        pointer-events: none;
+      }
+      .pair-line svg {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 42px;
+        height: 42px;
+        background: #102b24f0;
+        color: var(--gold);
+        padding: 8px;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        fill: none;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+      }
+      .pair-note {
+        color: var(--soft);
+        font-size: 13px;
+        text-align: center;
+      }
+      @media (max-width: 730px) {
+        .pair-top,
+        .pair-note,
+        .pair {
+          width: min(91vw, calc((100dvh - 205px) * 16 / 9));
+        }
+        .picker {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+          gap: 4px;
+        }
+        .picker select {
+          padding: 7px 5px;
+        }
+        .pair-heading {
+          font-size: 21px;
+        }
+        .pair-note {
+          font-size: 12px;
+        }
+        .pair-line svg {
+          width: 30px;
+          height: 30px;
+          padding: 4px;
+        }
+      }
+      @media (max-width: 580px) {
+        .tools {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 8px;
+        }
+        #filters {
+          grid-column: 1/-1;
+        }
+        .safety,
+        #compare-toggle {
+          font-size: 12px;
+          gap: 3px;
+        }
+      }
+      @media (max-height: 520px) {
+        #compare[open] {
+          gap: 8px;
+          overflow-y: auto;
+          justify-content: flex-start;
+        }
+        .pair-top {
+          width: min(94vw, 875px);
+        }
+        .pair {
+          width: min(94vw, calc((100dvh - 110px) * 16 / 9));
+        }
+        .pair-heading,
+        .pair-note {
+          display: none;
+        }
+        .picker {
+          order: initial;
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="brand"
+        ><svg class="mark" viewBox="0 0 100 42">
+          <path
+            d="M2 35H98M12 39h76M26 3v5M12 9l4 4M6 20h6M16 26a12 12 0 1 1 23-6M6 35 28 17 40 26 58 3 87 35M45 20 58 12 69 17M58 3 55 17 62 22M24 35 38 25 32 35M82 35l6-12 5 12M83 29l5-13 4 13"
+          /></svg
+        >荒野余生</a
+      >
+      <nav><a href="玩家手册.html">玩家手册</a><a href="dist/index.html">进入游戏　↗</a></nav>
+    </header>
+    <main>
+      <section class="viewer" aria-label="当前截图">
+        <button id="open" aria-label="放大当前截图">
+          <img id="main-image" src="screenshots/02-海岸营地.jpg" alt="海岸营地" />
+        </button>
+        <div class="info">
+          <div class="kicker">实机图集　/　<span id="kind">营地</span></div>
+          <div aria-live="polite">
+            <h1 id="title"></h1>
+            <p id="caption"></p>
+          </div>
+          <div id="source"></div>
+          <a id="full-link" href="screenshots/02-海岸营地.jpg">查看原图　↗</a>
+          <div class="controls">
+            <button data-move="-1" aria-label="上一张"></button><span id="pos"></span
+            ><button data-move="1" aria-label="下一张"></button>
+          </div>
+        </div>
+      </section>
+      <section class="tools" aria-label="筛选图片">
+        <div id="filters">
+          <button aria-pressed="true">全部</button><button>营地</button><button>远行</button
+          ><button>环境</button><button>界面</button>
+        </div>
+        <p>点击放大　·　左右键换图</p>
+        <button id="compare-toggle" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><path d="M12 1v22M9 4H3v16h6M15 4h6v16h-6M5 12h4m6 0h4" /></svg>对比昼夜
+        </button>
+        <label class="safety"><input type="checkbox" id="spoilers" />显示结局与完整地图</label>
+      </section>
+      <section id="thumbs" aria-label="缩略图"></section>
+      <noscript>请用浏览器开启脚本，或从 screenshots 文件夹直接查看原图。</noscript>
+    </main>
+    <footer>
+      <span>画面来自本地游戏。环境与功能测试中的辅助操作在每张图下标明。</span><a href="#top">回到顶部　↑</a>
+    </footer>
+    <dialog id="light" aria-label="放大预览">
+      <img id="zoomed" alt="" />
+      <div class="lightbar">
+        <button data-move="-1" aria-label="上一张"></button>
+        <p id="zoom-title"></p>
+        <div>
+          <button data-move="1" aria-label="下一张"></button
+          ><button id="close" aria-label="关闭预览">
+            <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="compare" aria-label="同一机位的天气和昼夜对比">
+      <div class="pair-top">
+        <div class="pair-heading">白帆湾的一天</div>
+        <div class="picker">
+          <label>左侧<select id="pick-left"></select></label>
+          <label>右侧<select id="pick-right"></select></label>
+        </div>
+        <button id="close-pair">关闭　×</button>
+      </div>
+      <div class="pair" id="pair">
+        <img id="pair-right" alt="" /><img id="pair-left" alt="" />
+        <input type="range" id="pair-slider" min="0" max="100" value="50" aria-label="左侧照片占比" />
+        <div class="pair-line">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M8 6l-6 6 6 6M16 6l6 6-6 6" /></svg>
+        </div>
+      </div>
+      <p class="pair-note">
+        拖动分界线或按左右键对比。四张原图均由游戏内 F2 拍摄，测试时固定机位并指定时刻与天气。
+      </p>
+    </dialog>
+    <script>
+      const photos = [
+        {
+          id: 1,
+          title: '初到海滩',
+          cat: '营地',
+          caption: '出生地附近有树枝和石头。拾起各一堆，就够做石斧。',
+          mode: '键鼠实测',
+          file: '01-海滩醒来.jpg',
+        },
+        {
+          id: 2,
+          title: '海岸营地',
+          cat: '营地',
+          caption: '从白石溪打水回到海滩。屋里留了床和箱子，门外的火堆还在燃烧。',
+          mode: '键鼠实测',
+          file: '02-海岸营地.jpg',
+        },
+        {
+          id: 3,
+          title: '装好第一箱物资',
+          cat: '营地',
+          caption: '把 6 份树皮从行囊拖到箱子里，腾出一格来收集黏土。',
+          mode: '键鼠实测',
+          file: '03-储物箱.jpg',
+        },
+        {
+          id: 4,
+          title: '清晨醒来',
+          cat: '营地',
+          caption: '关闭浏览器后重新进入世界，仍然站在床旁。随附的白帆湾存档从这里开始。',
+          mode: '发布版跨进程读档',
+          file: '04-重启后的清晨.jpg',
+        },
+        {
+          id: 5,
+          title: '主菜单',
+          cat: '界面',
+          caption: '菜单后的海滩由游戏引擎实时绘制。仔细看海湾，能辨出白帆号的桅杆。',
+          mode: '发布版界面',
+          file: '05-主菜单.jpg',
+        },
+        {
+          id: 6,
+          title: '海岛地图',
+          cat: '界面',
+          caption: '放大查看地图，单击设置路标。回到游戏里，指南针会显示它的方向与直线距离。',
+          mode: '发布版界面',
+          file: '06-海岛地图.jpg',
+        },
+        {
+          id: 7,
+          title: '行囊与制作',
+          cat: '界面',
+          caption: '左侧整理随身物资，右侧查配方和缺料。右键一项配方，就能在探索时追踪材料。',
+          mode: '功能测试 · 辅助摆位',
+          file: '07-行囊与制作.jpg',
+        },
+        {
+          id: 8,
+          title: '躲一场雨',
+          cat: '环境',
+          caption: '站在守林人小屋门内看雨。屋顶会挡住雨滴，室内也会慢慢变暖。',
+          mode: '环境测试 · 指定位置和天气',
+          file: '08-木屋避雨.jpg',
+        },
+        {
+          id: 9,
+          title: '玄武岩洞',
+          cat: '环境',
+          caption: '洞顶压低了天光。沿着岩壁往里走，可以发现前人留下的木箱和手记。',
+          mode: '环境测试 · 指定位置和天气',
+          file: '09-玄武岩洞.jpg',
+        },
+        {
+          id: 10,
+          title: '雾杉湖水下',
+          cat: '环境',
+          caption: '水草间能看到游鱼。按 C 下潜，随时留意氧气，按空格上浮。',
+          mode: '环境测试 · 指定位置和天气',
+          file: '10-水下.jpg',
+        },
+        {
+          id: 11,
+          title: '海上星空',
+          cat: '环境',
+          caption: '入夜后抬头，月亮和星带出现在南岸上空。想在林间赶路，记得带一支火把。',
+          mode: '环境测试 · 指定位置和天气',
+          file: '11-海上星空.jpg',
+        },
+        {
+          id: 12,
+          title: '寻找信号',
+          cat: '远行',
+          caption: '把零件装回中继台，缓缓移动调谐滑块。信号强度达到 87% 就能发报。',
+          mode: '键鼠实测',
+          file: '12-电台调谐.jpg',
+        },
+        {
+          id: 13,
+          title: '建造目录',
+          cat: '界面',
+          caption: '目录列出 19 种构件和设施。即使缺少材料，也可以先看放置预览。',
+          mode: '发布版界面',
+          file: '13-建造目录.jpg',
+        },
+        {
+          id: 14,
+          title: '白石溪取水',
+          cat: '营地',
+          caption: '用篝火烧制的水壶在淡水边按左键，一次可以装 3 份饮用水。',
+          mode: '键鼠实测',
+          file: '14-白石溪取水.jpg',
+        },
+        {
+          id: 15,
+          title: '把铁矿炼成锭',
+          cat: '营地',
+          caption: '用煤炭和铁矿石炼出金属锭。火熄灭前，熔炉还能让人暖和起来。',
+          mode: '键鼠实测',
+          file: '15-熔炉冶炼.jpg',
+        },
+        {
+          id: 16,
+          title: '第三天的麦田',
+          cat: '营地',
+          caption: '种下、浇水、过夜，麦穗转成金黄。收获后有 6 份小麦和 2 份种子。',
+          mode: '键鼠实测',
+          file: '16-麦田收获.jpg',
+        },
+        {
+          id: 17,
+          title: '松风小楼',
+          cat: '营地',
+          caption: '砍四棵树，铺两块地基。楼下是工坊，沿外楼梯上去就是卧室。附带的第二份示例存档从这里开始。',
+          mode: '键鼠实测',
+          file: '17-松风小楼.jpg',
+        },
+        {
+          id: 18,
+          title: '接上外楼梯',
+          cat: '营地',
+          caption: '楼梯从南向北抬高 2.7 米。安装时让高端对着上一层的木地板。',
+          mode: '键鼠实测',
+          file: '18-外楼梯.jpg',
+        },
+        {
+          id: 19,
+          title: '窗边的床',
+          cat: '营地',
+          caption: '床和箱子分居两侧，给南门留出通道。透过北窗能看见林间的守林人小屋。',
+          mode: '键鼠实测',
+          file: '19-二楼卧室.jpg',
+        },
+        {
+          id: 20,
+          title: '四个独立世界',
+          cat: '界面',
+          caption: '两个导入的示例世界与两个不同种子的新世界，各自保存位置、背包和建筑。',
+          mode: '发布版界面',
+          file: '20-独立世界.jpg',
+        },
+        {
+          id: 21,
+          title: '海滩上的一刻',
+          cat: '环境',
+          caption: '在建造预览中按 F2，游戏会隐藏预览、手部和界面，直接把当前画面保存为 PNG。',
+          mode: '发布版 F2 原图',
+          file: '21-林边的鹿.png',
+        },
+        {
+          id: 22,
+          title: '上钩的瞬间',
+          cat: '营地',
+          caption: '在白石溪抛竿。等浮漂下沉，在提示消失前再点一次左键收线。',
+          mode: '钓鱼测试 · 提供钓竿与位置',
+          file: '22-鱼咬钩.jpg',
+        },
+        {
+          id: 23,
+          title: '回到海底',
+          cat: '营地',
+          caption: '潜回失去意识的地点。15 组掉落物都留在海床上，靠近后逐个按 E 捡回。',
+          mode: '键鼠实测',
+          file: '23-海底寻物.jpg',
+        },
+        {
+          id: 24,
+          title: '定位遗落物资',
+          cat: '界面',
+          caption: '从登记过的床旁重生。打开地图点失物标记，沿指南针指示的方向返回。',
+          mode: '键鼠实测',
+          file: '24-失物标记.jpg',
+        },
+        {
+          id: 25,
+          title: '守林人小屋',
+          cat: '远行',
+          caption: '海滩北偏西的林缘有一座木屋。走进开着的门，找找前人留下的线索。',
+          mode: '键鼠实测',
+          file: '25-守林人小屋.jpg',
+        },
+        {
+          id: 26,
+          title: '白帆号残骸',
+          cat: '远行',
+          caption: '沿着海岸绕到残骸边。踏上断裂的船板，查看箱子里的物资。',
+          mode: '键鼠实测',
+          file: '26-白帆号残骸.jpg',
+        },
+        {
+          id: 27,
+          title: '东麓瞭望塔',
+          cat: '远行',
+          caption: '沿木梯走到离地 6.9 米的塔顶，能在围栏里找到一篇手记。',
+          mode: '键鼠实测',
+          file: '27-东麓瞭望塔.jpg',
+        },
+        {
+          id: 28,
+          title: '湖畔营地',
+          cat: '远行',
+          caption: '走到湖边，山影隔着薄雾。帐篷里可以暂时避雨。',
+          mode: '键鼠实测',
+          file: '28-湖畔营地.jpg',
+        },
+        {
+          id: 29,
+          title: '穿过雨雾',
+          cat: '远行',
+          caption: '沿山脚找到玄武岩洞。前方的天然石廊里有能避雨的地方。',
+          mode: '键鼠实测',
+          file: '29-雨中的岩洞.jpg',
+        },
+        {
+          id: 30,
+          title: '抵达北峰',
+          cat: '远行',
+          caption: '这趟旅程从海滩出发，经过林地、水道和山脊，终于到了中继站。',
+          mode: '键鼠实测',
+          file: '30-北峰中继站.jpg',
+        },
+        {
+          id: 31,
+          title: '收到应答',
+          cat: '远行',
+          caption: '成功把求救信号送出。收到回音之后，还能留在岛上继续建设。',
+          mode: '键鼠实测',
+          file: '31-收到应答.jpg',
+        },
+        {
+          id: 32,
+          title: '六处足迹',
+          cat: '远行',
+          caption: '在地图上回看六篇手记。重新进入世界后，发报状态和探索记录仍在。',
+          mode: '键鼠实测',
+          file: '32-六处足迹.jpg',
+        },
+        {
+          id: 33,
+          title: '雨中点灯',
+          cat: '营地',
+          caption: '从屋里的箱子取回树皮，配合树枝搓成火把，再搭一座落地灯。对着灯按 E 就能开关。',
+          mode: '键鼠实测',
+          file: '33-雨中点灯.jpg',
+        },
+        {
+          id: 34,
+          title: '第四天的胡萝卜',
+          cat: '营地',
+          caption: '小麦收完后，在同一块地里播下胡萝卜籽。过夜后能收 5 个胡萝卜和 2 份种子。',
+          mode: '键鼠实测',
+          file: '34-胡萝卜成熟.jpg',
+        },
+        {
+          id: 35,
+          title: '白帆湾日出',
+          cat: '环境',
+          caption: '站在第一间小屋的东南侧望向海面。日出时可以看清白帆号的桅杆和岸边的浪花。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '35-白帆湾日出.png',
+        },
+        {
+          id: 36,
+          title: '雾杉湖落日',
+          cat: '环境',
+          caption: '傍晚走到东南岸，能从芦苇丛旁看见湖面上最后一束阳光。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '36-雾杉湖落日.png',
+        },
+        {
+          id: 37,
+          title: '瞭望塔上的山谷',
+          cat: '环境',
+          caption: '沿着斜梯走到塔顶，从木栏杆旁往南看，山谷一直伸到雾里。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '37-山谷晨雾.png',
+        },
+        {
+          id: 38,
+          title: '营火与星光',
+          cat: '环境',
+          caption: '夜里靠近营火可以取暖、烘干衣物。火快灭时对准它按 G，用 1 份木材续燃 4 游戏小时。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '38-营火与星光.png',
+        },
+        {
+          id: 39,
+          title: '白帆湾的清晨',
+          cat: '环境',
+          caption: '同一个机位，晨光从海面一侧照亮小屋的窗框，营火在沙地上留下暖色。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '39-木屋清晨.png',
+        },
+        {
+          id: 40,
+          title: '正午的树影',
+          cat: '环境',
+          caption: '正午的日光透过林梢，木屋的影子落在台阶附近。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '40-木屋正午.png',
+        },
+        {
+          id: 41,
+          title: '穿过雨幕',
+          cat: '环境',
+          caption: '暴雨里远山和林缘的能见度降低，屋外的衣服会逐渐湿透。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '41-木屋暴雨.png',
+        },
+        {
+          id: 42,
+          title: '午夜的营地',
+          cat: '环境',
+          caption: '夜色里，篝火、星光和木屋轮廓能帮你认出回家的方向。',
+          mode: 'F2 原图 · 指定机位、时刻与天气',
+          file: '42-木屋午夜.png',
+        },
+        {
+          id: 43,
+          title: '农庄暮色',
+          cat: '营地',
+          caption: '第四天 17:43，铁斧还在手中。平台接在原来的地基上，两根柱子撑起门廊。导入白石溪农庄，就能从这里开始。',
+          mode: '键鼠实测 · 农庄存档导出前',
+          file: '43-农庄暮色.jpg',
+        },
+        {
+          id: 44,
+          title: '林鹿归来',
+          cat: '环境',
+          caption: '重新进入白石溪农庄，鹿走到了屋后的海滩上。每次读档后，动物在附近出现的位置可能不同。',
+          mode: 'F2 原图 · 农庄存档读入后',
+          file: '44-林鹿归来.png',
+        },
+        {
+          id: 45,
+          title: '收获之前',
+          cat: '营地',
+          caption: '屋旁的胡萝卜和小麦都已成熟。走近按 E 收获，接着就能去炊具旁做面包。',
+          mode: 'F2 原图 · 从海滩走到田边',
+          file: '45-收获之前.png',
+        },
+      ]
+      const order = [
+        2, 17, 44, 35, 21, 1, 14, 15, 16, 33, 34, 45, 43, 3, 4, 18, 19, 22, 23, 24, 25, 26, 27, 28, 29, 30, 36, 37, 38, 39,
+        40, 41, 42, 8, 9, 10, 11, 5, 6, 7, 13, 20, 12, 31, 32,
+      ]
+      const el = (id) => document.getElementById(id)
+      const dialog = el('light')
+      const pad = (n) => String(n).padStart(2, '0')
+      let choice = 2,
+        tag = '全部',
+        options = []
+      function select(id, back = false) {
+        const p = photos[id - 1]
+        choice = id
+        el('main-image').src = el('full-link').href = 'screenshots/' + p.file
+        el('main-image').alt = el('title').textContent = p.title
+        el('caption').textContent = p.caption
+        el('source').textContent = p.mode
+        el('kind').textContent = p.cat
+        const pos = pad(options.indexOf(id) + 1) + ' / ' + pad(options.length)
+        el('pos').textContent = pos
+        el('zoom-title').textContent = p.title + '　' + pos
+        if (dialog.open) {
+          el('zoomed').src = el('main-image').src
+          el('zoomed').alt = p.title
+        }
+        for (const shot of el('thumbs').children)
+          shot.setAttribute('aria-current', String(+shot.dataset.id === choice))
+        if (back) {
+          window.scrollTo(0, 0)
+          el('open').focus({ preventScroll: true })
+        }
+      }
+      function filter() {
+        for (const button of el('filters').children)
+          button.setAttribute('aria-pressed', String(button.textContent === tag))
+        options = order.filter(
+          (id) =>
+            (el('spoilers').checked || ![12, 31, 32].includes(id)) &&
+            (tag === '全部' || photos[id - 1].cat === tag)
+        )
+        el('thumbs').replaceChildren()
+        for (const id of options) {
+          const p = photos[id - 1],
+            button = document.createElement('button')
+          button.className = 'shot'
+          button.dataset.id = id
+          button.innerHTML = `<img src="screenshots/${p.file}" alt="" loading="lazy"><span><b>${pad(options.indexOf(id) + 1)}</b>${p.title}</span>`
+          button.onclick = () => select(id, true)
+          el('thumbs').appendChild(button)
+        }
+        select(options.includes(choice) ? choice : options[0])
+      }
+      function advance(d) {
+        select(options[(options.indexOf(choice) + d + options.length) % options.length])
+      }
+      for (const b of document.querySelectorAll('[data-move]')) {
+        const d = Number(b.dataset.move)
+        b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${d === 1 ? 'M3 12h18m-8-8 8 8-8 8' : 'M21 12H3m8-8-8 8 8 8'}"/></svg>`
+        b.onclick = () => advance(d)
+      }
+      for (const button of el('filters').children)
+        button.onclick = () => {
+          tag = button.textContent
+          filter()
+        }
+      el('spoilers').onchange = filter
+      el('open').onclick = () => {
+        dialog.showModal()
+        select(choice)
+        el('close').focus()
+      }
+      el('close').onclick = () => dialog.close()
+      const compare = el('compare'),
+        slider = el('pair-slider')
+      const pairNames = { 39: '清晨', 40: '正午', 41: '暴雨', 42: '午夜' }
+      function pairSide(side) {
+        const field = el('pick-' + side)
+        for (const [id, name] of Object.entries(pairNames)) field.add(new Option(name, id))
+        field.value = side === 'left' ? '40' : '42'
+        field.onchange = () => {
+          const alt = el('pick-' + (side === 'left' ? 'right' : 'left'))
+          if (alt.value === field.value) alt.value = field.dataset.before
+          updatePair()
+        }
+      }
+      function updatePair() {
+        for (const side of ['left', 'right']) {
+          const select = el('pick-' + side),
+            id = Number(select.value),
+            img = el('pair-' + side)
+          select.dataset.before = select.value
+          img.src = 'screenshots/' + photos[id - 1].file
+          img.alt = photos[id - 1].title
+        }
+        slider.oninput()
+      }
+      slider.oninput = () => {
+        el('pair').style.setProperty('--cut', slider.value + '%')
+        const left = pairNames[el('pick-left').value],
+          right = pairNames[el('pick-right').value]
+        slider.setAttribute(
+          'aria-valuetext',
+          left + ' ' + slider.value + '%，' + right + ' ' + (100 - slider.value) + '%'
+        )
+      }
+      pairSide('left')
+      pairSide('right')
+      el('compare-toggle').onclick = () => {
+        updatePair()
+        compare.showModal()
+        slider.focus()
+      }
+      el('close-pair').onclick = () => compare.close()
+      document.addEventListener('keydown', (e) => {
+        if (compare.open || e.altKey || e.ctrlKey || e.metaKey) return
+        if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+          e.preventDefault()
+          advance(e.key === 'ArrowLeft' ? -1 : 1)
+        }
+      })
+      filter()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>荒野余生 · Wild Remains</title>
+    <style>
+      body { margin: 0; display: grid; min-height: 100vh; place-items: center; background: #112525; color: #ecdfc8; font: 16px/1.6 "Microsoft YaHei", sans-serif; text-align: center }
+      a { color: #eed5a6; font-size: 1.5rem; letter-spacing: 0.15em }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a id="start" href="./dist/index.html">进入荒野余生</a>
+      <noscript><p>请在浏览器中启用 JavaScript 后再进入游戏。</p></noscript>
+    </main>
+    <script>
+      location.replace(document.getElementById('start').href)
+    </script>
+  </body>
+</html>

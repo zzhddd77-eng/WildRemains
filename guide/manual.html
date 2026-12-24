@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岛上生活手册 · 荒野余生</title>
+<style>/*BOOK_STYLE*/</style>
+</head>
+<body>
+<header id="top">
+  <div class="bound mast"><a class="brand" href="#top"><span id="brand"></span>荒野余生</a>
+    <nav><a href="#morning">第一天</a><a href="#catalog">配方与建造</a><a href="#house">双层小楼</a><a href="#control">键鼠</a><a href="#explore">远行</a></nav>
+    <a class="launch" href="dist/index.html">进入游戏 <span>↗</span></a>
+  </div>
+</header>
+<main>
+ <div class="hero">
+   <div class="bound"><div class="pre">南岸　 /　 野外指南　 01</div>
+     <h1>岛上生活手册</h1>
+     <p>低头拾起第一根树枝。天黑前，给自己留一盏火。</p>
+     <a href="#catalog" class="gold">查配方，算建材　↓</a>
+   </div>
+ </div>
+ <section class="bound wide" id="morning">
+   <div class="eyebrow">01　·　潮汐海岸</div>
+   <h2>从沙滩到第一间木屋</h2>
+   <div class="steps">
+    <article><span data-icon="stick"></span><h3>收集</h3><p>准星对准脚边的树枝和石头，按 <kbd>E</kbd> 拾取。按 <kbd>Tab</kbd>，用 2 树枝和 2 石头制成石斧。</p></article>
+    <article><span data-icon="axe"></span><h3>伐木</h3><p>选中石斧，靠近树干按住左键。砍三棵树，沿林缘再采野草、蘑菇和野果。</p></article>
+    <article><span data-icon="foundation"></span><h3>落脚</h3><p>按 <kbd>B</kbd> 选地基。铺好后站在上面，朝四边装墙和门。瞄准墙上部盖坡屋顶。绿色预览时右键放置。</p></article>
+    <article><span data-icon="fire"></span><h3>过夜</h3><p>靠近燃烧的篝火按 <kbd>E</kbd> 烤蘑菇。吃喝过后，对床按 <kbd>E</kbd> 入睡，次日早上七点醒来并登记重生点。</p></article>
+   </div>
+ </section>
+ <div class="paper" id="catalog">
+  <section class="bound wide">
+    <div class="eyebrow">02　·　物资速查</div>
+    <h2>出发前，算好要带的材料</h2>
+    <p class="lead">点 ＋ 添加制作次数或构件数量。选择示例会替换当前清单。搜索材料名可反查它的用途。</p>
+    <div class="workbench">
+      <div class="listing">
+        <div class="tools">
+          <div id="filters"><button data-kind="recipe">制作　28</button><button data-kind="plan">建造　19</button><button data-kind="item">物品　42</button></div>
+          <input id="query" type="search" aria-label="搜索物资" placeholder="搜索名称、材料或设施">
+        </div>
+        <div class="catalog-head"><span id="total"></span><span id="rule"></span></div>
+        <div id="entries"></div>
+      </div>
+      <aside>
+        <div class="plan-heading"><h3>备料单</h3><button id="reset">清空</button></div>
+        <div class="suggest"><button id="hut">一间小屋</button><button id="loft">双层小楼</button><button id="kit">入林工具</button><button id="radio">电台零件</button></div>
+        <div id="order" aria-live="polite"></div>
+        <div id="stock">
+          <div class="stock-controls">
+            <input id="pack-file" type="file" accept=".json,application/json" hidden>
+            <button id="open-pack">对照我的存档</button>
+            <button id="demo-pack">试用农庄</button>
+            <button id="clear-pack" hidden>移除对照</button>
+          </div>
+          <p id="pack-status" role="status">选择游戏导出的 JSON。只在此页计算，不上传或改写存档。</p>
+          <label id="pack-scope" hidden><input type="checkbox" id="use-chests"> 计入自建储物箱 <span id="chest-total"></span></label>
+          <p id="pack-error" role="alert" hidden></p>
+        </div>
+        <div id="need" aria-live="polite"></div>
+        <p class="hint">按选定的制作次数结算，中间产物抵扣用料。库存不含变质食物。工具和设施单列，建屋示例不含石斧用料。</p>
+      </aside>
+    </div>
+  </section>
+ </div>
+ <div id="house">
+  <section class="bound wide">
+    <div class="eyebrow">实建图解　 /　 种子 7124</div>
+    <h2>松风小楼，楼下做工，楼上休息</h2>
+    <div class="cabin">
+      <div class="cabin-view">
+        <a id="housePhoto" href="screenshots/17-松风小楼.jpg"><img id="houseShot" src="screenshots/17-松风小楼.jpg" alt="从东南侧看向双层木屋和外楼梯" width="1920" height="1080"></a>
+        <svg id="floorPlan" role="img" viewBox="0 0 560 315" aria-label="松风小楼俯视示意图，北向上，一楼东侧入户，楼梯由南向北上至二楼南门" hidden>
+         <defs>
+           <pattern id="squares" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#cfe2b3" stroke-opacity=".13"/></pattern>
+           <pattern id="stair" width="64" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H64" fill="none" stroke="#f3cd84" stroke-width="2"/></pattern>
+         </defs>
+         <rect width="560" height="315" fill="#12342f"/>
+         <rect width="560" height="315" fill="url(#squares)"/>
+         <g fill="none" stroke="#cabf9c" stroke-dasharray="5 4">
+          <path d="M88 175h126v126H88zM88 49h126v126H88zM346 49h126v126H346zM280 35v250"/>
+         </g>
+         <g fill="none" stroke="#eff1d9" stroke-width="5">
+          <path d="M88 175V49h34m58 0h34v38m0 50v38M385 175h-39V49h34m58 0h34v34m0 58v34h-38"/>
+         </g>
+         <path d="M122 49h58m200 0h58m34 34v58" stroke="#71c6bb" stroke-width="4"/>
+         <g stroke="#f3cd84" stroke-width="1.7" fill="#edc87c" fill-opacity=".12">
+          <rect x="109" y="63" width="84" height="33" rx="1"/>
+          <rect x="119" y="176" width="64" height="112" fill="url(#stair)" fill-opacity="1"/>
+          <rect x="354" y="68" width="42" height="88" rx="2"/>
+          <rect x="418" y="62" width="46" height="30" rx="1"/>
+         </g>
+         <g fill="none" stroke="#f3cd84" stroke-width="2"><path d="M214 87a50 50 0 0 1 50 50M385 175v48m49-48a49 49 0 0 1-49 48" stroke-dasharray="4 3"/>
+          <path d="M214 137h50M385 175v48M151 266v-67m-7 8 7-9 7 9m251 47v-74m-7 8 7-9 7 9M30 82V45m-6 12 6-13 6 13"/>
+         </g>
+         <g text-anchor="middle" font-size="15" fill="#edeed8">
+           <text x="30" y="32">北</text><text x="151" y="29">底层 · 工坊</text><text x="409" y="29">二层 · 卧室</text>
+           <text x="151" y="85">工作台</text><text x="151" y="145">3 × 3 米</text><text x="375" y="118">床</text><text x="441" y="83">箱</text>
+           <text x="245" y="158" fill="#f3cd84">东门</text><text x="244" y="234" fill="#f3cd84">外楼梯</text>
+           <text x="409" y="278" fill="#f3cd84">从南侧上楼</text>
+         </g>
+        </svg>
+        <p id="houseCaption">两块地基共用一条边。左边的楼梯直通卧室，右手是工坊入口。</p>
+      </div>
+      <div>
+       <div class="house-switch" role="group" aria-label="选择图解"><button data-house="0" aria-pressed="true">全貌</button><button data-house="1" aria-pressed="false">平面图</button><button data-house="2" aria-pressed="false">搭楼梯</button><button data-house="3" aria-pressed="false">布置卧室</button></div>
+       <div id="lesson" aria-live="polite">
+         <h3 id="houseName">砍四棵树，搭一栋小楼</h3>
+         <p id="houseText">先砍四棵树得到 36 份木材。用 2 份木材加工 4 块木板，其余直接用于建造。完工后余下 2 份木材和 1 块木板。另备 2 石头、1 树枝、3 植物纤维，石斧用料另计。</p>
+       </div>
+       <a class="gold" href="#catalog" id="loftList">载入双层备料单　↑</a>
+       <p class="save-note">想住进这栋房子？从主菜单的存档管理导入 <a href="examples/松风小楼-第一天.json" download>松风小楼-第一天.json</a>。床还没登记，第一次过夜后生效。</p>
+      </div>
+    </div>
+  </section>
+ </div>
+ <section class="bound wide" id="control">
+   <div class="eyebrow">03　·　键鼠</div>
+   <h2>手边的操作</h2>
+   <div class="bindings" id="keys"></div>
+   <details><summary>举着火把还会失温吗</summary><p>按 F 点燃，或选中火把后点左键。陆地上看到“火把取暖”时，火把能逐渐提高体温、加快干燥，换到另一件工具也有效。体温低于 33°C 时仍会掉血，等回温后才停止。火把能燃烧约九分钟，游泳时无法取暖，潜入水下会熄灭。雨大或海拔高时，优先去屋檐下、靠近燃烧的篝火或把保暖衣放进行囊。</p></details>
+   <details><summary>挥斧时为什么掉血，怎样躲开野兽</summary><p>命中的动物会短暂泛红并被击退，每击消耗 1 点斧头耐久。只有灰狼和野猪会攻击人。留意预警写的方向，在 0.65 秒内拉开距离、关门或对准野兽用斧头左击打断。灰狼咬伤、野猪撞伤各扣 7 点生命。看左下角的受伤提示可分辨原因。若快捷栏上方出现持续掉血提示，按提示处理缺氧、饥饿、脱水、失温、中毒或过度疲劳。</p></details>
+   <details><summary>旧存档里的人卡在石头里</summary><p>保存后关掉旧页面，从原位置打开 v0.1.0 版，点“继续游戏”。角色会落到岩石或矿脉的表面，无需挖矿。高度过大时仍会摔伤。若读档后身体嵌进墙体，按 Esc 选择“移出卡住的构件”，只在检测到重叠时显示。准备换目录前，记得在原来的游戏里导出存档。</p></details>
+   <details><summary>从第二天的小屋直接开始</summary><p>在游戏主菜单点“存档管理”，导入随附的 <a href="examples/白帆湾-第二天.json" download>白帆湾-第二天.json</a>，进入新出现的独立副本。床已登记，箱内有六份树皮，屋后西北面有工作台。给门外的火堆添一份木材，就能烹饪。</p></details>
+   <details><summary>到第四天的农庄收麦子</summary><p>导入 <a href="examples/白石溪农庄-第四天.json" download>白石溪农庄-第四天.json</a>。傍晚 17:43，木屋左边的田地已经成熟。瞄准麦穗和胡萝卜分别按 E，收获后走到田边的炊具旁，做一份面包。带上 3 号钓竿和 4 号水壶还能去西北面的白石溪。回家时跳上门廊，床已登记。<a href="screenshots/43-农庄暮色.jpg">查看营地</a></p></details>
+   <details><summary>农田和铁器</summary><p>采集野草获得小麦种子，采集野果获得胡萝卜籽。选中种子后瞄准农田按 E 播种，再按 E 浇水。水分充足时约六个游戏小时成熟。用石镐开采铁矿石和煤炭。熔炉每次消耗两份铁矿石和一份煤炭，可冶炼一份金属锭，并留下一小时半的余热。带两份金属锭和一份木材到工作台制作铁斧。</p></details>
+   <details><summary>整理行囊、转移物品和追踪配方</summary><p>行囊共 45 格。拖拽交换物品，拖至同类物品上合并，右键拆分，Shift 拖拽移动一半。打开储物箱时 Shift 单击可快速转移。自动整理会保留快捷栏。右键配方可追踪材料，Shift 单击配方最多连续制作五次。只有靠近相应设施时，设施配方才可用。</p></details>
+   <details><summary>楼梯怎么接到二层</summary><p>并排铺两块地基。在第一块上立墙，瞄准墙上部放木地板。在第二块中央放楼梯，按 R 让楼梯高端朝向楼上的木地板。上楼后瞄准板边内侧围墙，再盖屋顶。见<a href="#house">松风小楼图解</a>。拆除前搬空容器，从上至下拆。屋顶完好度低于 25% 会漏雨，按 X 可用一份木材修补。</p></details>
+   <details><summary>鼠标、画质和全屏</summary><p>若浏览器拒绝锁定鼠标，按住左键拖动或用方向键转向，单击使用物品。Esc 暂停后可调视角、灵敏度、音量和画质。运行吃力时先试均衡画质、200 米渲染距离和 60 帧上限。浏览器也可按 F11 全屏。</p></details>
+ </section>
+ <section class="bound wide" id="explore">
+   <div class="eyebrow">04　·　补给与远行</div>
+   <h2>离开营地之后</h2>
+   <div class="photos">
+    <article><a href="screenshots/10-水下.jpg"><img loading="lazy" src="screenshots/10-水下.jpg" alt="雾杉湖水下的鱼群与水草"></a><h3>河湖补给</h3><p>淡水边按 E 饮用，拿水壶左键取水。对准较深水面抛竿，等浮漂下沉，再按左键收线。上浮用空格，下潜用 C。</p></article>
+    <article><a href="screenshots/08-木屋避雨.jpg"><img loading="lazy" src="screenshots/08-木屋避雨.jpg" alt="暴雨中站在守林人小屋里"></a><h3>天气与农田</h3><p>湿冷时可在火边烘干。露天农田会接住雨水。野草和果丛提供种子，选中种子后对农田按 E 播种，再按 E 浇水。供水充足约六小时成熟。</p></article>
+    <article><a href="screenshots/09-玄武岩洞.jpg"><img loading="lazy" src="screenshots/09-玄武岩洞.jpg" alt="岩洞里留下的刻痕和遗物"></a><h3>六篇手记</h3><p>地图上的问号是尚未探索的遗迹。按 E 翻看手记，按 M 可重读。手记会透露零件的下落。修复北峰中继台、找到清晰的信号后，仍可留在岛上。</p></article>
+   </div>
+   <p class="caption">图为实机环境测试，测试脚本设置了角色位置、时间和天气。点击图片可查看原始截图。</p>
+   <details><summary>剧透　怎样尽快接通电台</summary><p>海滩北偏西的守林人小屋有一根铜线。向东过海湾，搜查白帆号残骸，带走另一根铜线、蓄电池和调谐器。按 M 标记电台，到北峰安装，拖动滑块让强度达到 87% 后发报。谜底也藏在电台旁的手记里。</p></details>
+   <details><summary>保存、转移世界和找回遗落物资</summary><p>每约 45 秒实际游玩时间会自动保存。死亡后会从登记过的床或海岸醒来，按 M 标记最近一次遗失物品的位置，逐组取回。离开前按 Esc 保存。换浏览器、移动游戏文件或清理浏览器数据前，请导出 JSON 备份。通过存档管理导入，或恢复上一次保存，都会建立独立副本。同名副本自动编号，可以点“改名”另起名字。若写入失败，请导出当前进度，确认备份已经下载再关闭游戏。</p></details>
+ </section>
+</main>
+<footer><div class="bound"><span>荒野余生　 /　 单人离线版 v0.1.0</span><a href="#top">回到顶部　↑</a></div></footer>
+<script>/*BOOK_SCRIPT*/</script>
+</body>
+</html>

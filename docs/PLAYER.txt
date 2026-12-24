@@ -1,0 +1,39 @@
+Wild Remains  ·  荒野余生  ·  v{VERSION}
+
+一人，一座岛，一段还没发出的求救信号。
+
+快速开始
+1. 完整解压到一个能长期保留的位置。双击“启动游戏.cmd”。
+   也可直接用支持 WebGL 2 的桌面版 Edge 或 Chrome 打开 dist/index.html。
+   游戏不需要 Node.js、账号或网络。浏览器需开启硬件加速。
+2. 点击“创建新世界”，选择种子 7124，踏上岛屿。允许鼠标锁定。
+3. 对准树枝、碎石和植物按 E。按 Tab 制作石斧。选中斧头，按住左键砍树。
+4. 按 B 选建筑，R 旋转，右键放置。按 M 打开地图。按 Esc 暂停和保存。
+   先找淡水，入夜前架起篝火。按 F 点燃或收起火把，可在陆地上逐渐回温。
+
+从营地开始
+在“存档管理”选择“导入存档”，打开 examples 内的任一 JSON。
+白帆湾适合学习烹饪和储物。松风小楼有楼梯和二层。白石溪农庄可以直接收获作物。
+双击“玩家手册.html”查配方、统计建筑用料，也能离线读取自己导出的存档。
+
+保留进度
+存档由本机浏览器管理。换位置、换浏览器、升级、清理数据前先在暂停菜单导出 JSON。
+导入和“恢复上次”会建立独立副本。不要同时在多个标签页操作同一存档。
+内部版 1.0 与 1.0.1 的格式 1 存档可导入。建议保留旧文件和旧档备份。
+若身体嵌入墙体，暂停菜单检测到重叠时可选择“移出卡住的构件”。
+
+Wild Remains  ·  Quick start
+Extract the entire folder. Open dist/index.html in desktop Edge or Chrome with WebGL 2.
+The game interface is in Simplified Chinese. Play offline. No account or installer is needed.
+Create a world with seed 7124. Use WASD to move, E to gather, Tab to craft,
+B to build, right-click to place, F for a torch, M for the map and Esc to save.
+Export a JSON save before moving files, switching browsers or clearing browser data.
+Sample worlds are in examples. The offline handbook is 玩家手册.html.
+
+制作人 / Producer   赵子涵
+AI 辅助开发 / AI-assisted development   OpenAI Codex
+创意讨论与技术顾问 / Creative discussion and technical advisor   ChatGPT
+
+本版公开源码，原创部分保留权利，暂未授予开源许可。第三方声明见 THIRD_PARTY_NOTICES.txt。
+All rights to original content reserved. No project-level open-source license is granted.
+See THIRD_PARTY_NOTICES.txt for Three.js.

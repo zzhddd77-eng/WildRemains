@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>荒野余生 · Wild Remains</title>
+    <meta name="description" content="在风暴来临前搭起营地，翻越北峰，把求救信号送出海岛。Wild Remains 是一款第一人称单人海岛生存游戏。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23132925'/%3E%3Cpath fill='%23efbc70' d='M31 6 45 28 39 23 47 36Q52 49 34 50L39 39 32 29 28 43 30 50Q14 47 17 33L25 20 23 30Z'/%3E%3Cpath stroke='%23eef0db' stroke-width='3' d='M13 56 51 51M13 51 51 56'/%3E%3C/svg%3E" />
+    <style>
+      body {
+        margin: 0;
+        color: #fff;
+        background: #112525;
+        font-family: 'Microsoft YaHei', sans-serif;
+      }
+      #boot {
+        position: fixed;
+        inset: 45% 0;
+        text-align: center;
+        letter-spacing: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot">荒野余生　/　正在绘制岛屿…</div>
+    <canvas id="view"></canvas>
+    <div id="hud"></div>
+    <div id="screen"></div>
+    <div id="log"></div>
+    <div id="tip"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

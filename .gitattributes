@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# The full notice is embedded byte-for-byte in the standalone game.
+THIRD_PARTY_NOTICES.txt -text whitespace=cr-at-eol,-blank-at-eof
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.zip binary
